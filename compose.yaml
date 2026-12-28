@@ -1,0 +1,32 @@
+name: onduty
+
+services:
+  db:
+    image: ghcr.io/pgmq/pg18-pgmq:v1.13.2
+    environment:
+      POSTGRES_USER: onduty
+      POSTGRES_PASSWORD: onduty
+      POSTGRES_DB: onduty
+    ports:
+      - '127.0.0.1:5436:5432'
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U onduty -d onduty']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  app:
+    profiles: [app]
+    build: .
+    environment:
+      DATABASE_URL: postgres://onduty:onduty@db:5432/onduty
+    ports:
+      - '127.0.0.1:3000:3000'
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:

@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1798119683096,
+      "tag": "0000_enable_pgmq",
+      "breakpoints": false
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798119683562,
+      "tag": "0001_create_tables",
+      "breakpoints": false
+    }
+  ]
+}

@@ -11,6 +11,22 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: postgres://onduty:onduty@127.0.0.1:5432/onduty
+    services:
+      db:
+        image: ghcr.io/pgmq/pg18-pgmq:v1.13.2
+        env:
+          POSTGRES_USER: onduty
+          POSTGRES_PASSWORD: onduty
+          POSTGRES_DB: onduty
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U onduty -d onduty"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 30
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -19,4 +35,5 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+      - run: npm run test:db
       - run: npm run build
