@@ -15,6 +15,13 @@
       "when": 1798119683562,
       "tag": "0001_create_tables",
       "breakpoints": false
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798477860584,
+      "tag": "0002_create_queues",
+      "breakpoints": false
     }
   ]
 }

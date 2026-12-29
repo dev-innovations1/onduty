@@ -2,7 +2,7 @@
 
 AI agent that handles routine work for dev teams. It listens to Slack, GitHub and Jira, and asks a human before any important action.
 
-> Status: early development. The app skeleton and the database are in place; the features below are planned.
+> Status: early development. The app skeleton, the database and the job queue are in place; the features below are planned.
 
 ## Roadmap
 
@@ -44,12 +44,23 @@ To run the production image together with the database:
 docker compose --profile app up -d --build --wait
 ```
 
+## Background jobs
+
+Jobs are stored in PostgreSQL with pgmq and processed by a separate process:
+
+```bash
+npm run worker
+```
+
+A failed job is retried after 10, 20, 40 and 80 seconds. After the fifth failed attempt it moves to the `jobs_dead` queue together with the error. A job can run more than once if the worker stops halfway, so handlers must be safe to repeat.
+
 ## Scripts
 
 | Command               | What it does                                |
 | --------------------- | ------------------------------------------- |
 | `npm run dev`         | Start the dev server                        |
 | `npm run build`       | Production build                            |
+| `npm run worker`      | Process background jobs                     |
 | `npm run check`       | Formatting, lint, types and unit tests      |
 | `npm run format`      | Format all files                            |
 | `npm run db:up`       | Start PostgreSQL and wait until it is ready |
